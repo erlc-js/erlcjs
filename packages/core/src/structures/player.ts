@@ -213,6 +213,34 @@ export class Player extends Base {
     }
 
     /**
+     * Teleports the player to specific 2D map coordinates via `POST /v2/server/teleport`.
+     * @param x - The target X coordinate (`LocationX`).
+     * @param z - The target Z coordinate (`LocationZ`).
+     * @returns A promise that resolves when the teleport request is sent.
+     */
+    public async teleport(x: number, z: number): Promise<void>;
+    /**
+     * Teleports the player to specific 3D map coordinates via the `:tpc` console command.
+     * @param x - The target X coordinate.
+     * @param y - The target Y coordinate.
+     * @param z - The target Z coordinate.
+     * @returns A promise that resolves when the teleport command is sent.
+     */
+    public async teleport(x: number, y: number, z: number): Promise<void>;
+    public async teleport(x: number, yOrZ: number, z?: number): Promise<void> {
+        if (z !== undefined) {
+            await this.server.commands.execute(`:tpc ${this.username} ${x},${yOrZ},${z}`);
+            return;
+        }
+
+        await this.server.rest.request('POST', '/v2/server/teleport', {
+            Player: `${this.username}:${this.id}`,
+            LocationX: x,
+            LocationZ: yOrZ,
+        });
+    }
+
+    /**
      * Sends a private message to the player.
      * @param text - The message body.
      * @returns A promise that resolves when the message command is sent.

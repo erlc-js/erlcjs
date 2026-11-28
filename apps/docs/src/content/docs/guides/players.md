@@ -49,6 +49,8 @@ await player?.load();
 await player?.refresh();
 await player?.message('Please read the rules.');
 await player?.tp(otherPlayer);
+await player?.teleport(1084.965, 2302.28);     // POST /v2/server/teleport
+await player?.teleport(1084.965, 50, 2302.28); // :tpc when Y is provided
 ```
 
 It also exposes `helper`/`unhelper`, `mod`/`unmod`, and `admin`/`unadmin`.

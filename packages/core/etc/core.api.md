@@ -374,6 +374,8 @@ export class Player extends Base {
     refresh(): Promise<void>;
     respawn(): Promise<void>;
     team: string;
+    teleport(x: number, z: number): Promise<void>;
+    teleport(x: number, y: number, z: number): Promise<void>;
     toJSON(): RawPlayerData;
     tp(player: Player | number): Promise<void>;
     unadmin(): Promise<void>;

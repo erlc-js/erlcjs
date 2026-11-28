@@ -66,4 +66,32 @@ describe('Player', () => {
         expect(execute).toHaveBeenNthCalledWith(2, ':tp Alex 3');
         server.client.destroy();
     });
+
+    it('teleports to specific coordinates via POST /v2/server/teleport', async () => {
+        const server = makeServer();
+        const player = new Player(server, rawPlayer('flat_bird', 168691872));
+        const request = vi.spyOn(server.rest, 'request').mockResolvedValue({});
+
+        await player.teleport(1084.965, 2302.28);
+
+        expect(request).toHaveBeenCalledWith('POST', '/v2/server/teleport', {
+            Player: 'flat_bird:168691872',
+            LocationX: 1084.965,
+            LocationZ: 2302.28,
+        });
+        server.client.destroy();
+    });
+
+    it('teleports to 3D coordinates via :tpc when a Y coordinate is provided', async () => {
+        const server = makeServer();
+        const player = new Player(server, rawPlayer('flat_bird', 168691872));
+        const execute = vi.spyOn(server.commands, 'execute').mockResolvedValue({ message: 'ok' });
+        const request = vi.spyOn(server.rest, 'request').mockResolvedValue({});
+
+        await player.teleport(1084.965, 50, 2302.28);
+
+        expect(execute).toHaveBeenCalledWith(':tpc flat_bird 1084.965,50,2302.28');
+        expect(request).not.toHaveBeenCalled();
+        server.client.destroy();
+    });
 });
